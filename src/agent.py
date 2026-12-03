@@ -218,8 +218,8 @@ class ResearchAgent:
 
             for call in function_calls:
                 args = dict(call.args or {})
-                if doc_filter and call.name in {"search_local_docs", "rewrite_and_search"}:
-                    args.setdefault("doc_filter", doc_filter)
+                if doc_filter and call.name in {"search_local_docs", "rewrite_and_search"} and not args.get("doc_filter"):
+                    args["doc_filter"] = doc_filter
                 result_payload, summary = self._execute_tool(call.name, args, collected_sources)
                 trace.append(
                     AgentTraceStep(
