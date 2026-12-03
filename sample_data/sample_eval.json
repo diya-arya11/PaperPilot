@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Why does Scaled Dot-Product Attention divide by sqrt(d_k)?",
+    "expected_doc": "attention_notes.md",
+    "expected_keywords": ["softmax", "small gradients", "sqrt(d_k)"]
+  },
+  {
+    "question": "How does RoPE encode token positions compared to absolute embeddings?",
+    "expected_doc": "attention_notes.md",
+    "expected_keywords": ["rotating", "relative", "m - n"]
+  },
+  {
+    "question": "Why does LoRA introduce zero extra inference latency?",
+    "expected_doc": "attention_notes.md",
+    "expected_keywords": ["merged", "W_0", "inference"]
+  },
+  {
+    "question": "What does Hybrid RAG combine to avoid missing exact acronyms like RoPE or LoRA?",
+    "expected_doc": "attention_notes.md",
+    "expected_keywords": ["BM25", "Reciprocal Rank Fusion", "dense"]
+  }
+]
