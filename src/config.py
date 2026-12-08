@@ -16,7 +16,7 @@ class Settings:
     """Runtime settings for PaperPilot."""
 
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    chat_model: str = os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash")
+    chat_model: str = os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash")
     embed_model: str = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
     embed_dimensions: int = int(os.getenv("EMBED_DIMENSIONS", "768"))
     chroma_dir: Path = Path(os.getenv("CHROMA_DIR", "data/chroma_db"))
@@ -32,7 +32,7 @@ def get_settings() -> Settings:
     load_dotenv(override=False)
     return Settings(
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-        chat_model=os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash"),
+        chat_model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash"),
         embed_model=os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
         embed_dimensions=int(os.getenv("EMBED_DIMENSIONS", "768")),
         chroma_dir=Path(os.getenv("CHROMA_DIR", "data/chroma_db")),

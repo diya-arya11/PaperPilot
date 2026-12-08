@@ -1,0 +1,102 @@
+[
+  {
+    "question": "Why does the Transformer scale dot-product attention before applying softmax?",
+    "expected_doc": "attention_is_all_you_need.pdf",
+    "expected_keywords": ["softmax", "gradients", "dk"]
+  },
+  {
+    "question": "How many parallel attention heads and dmodel dimensions does the base Transformer use?",
+    "expected_doc": "attention_is_all_you_need.pdf",
+    "expected_keywords": ["h = 8", "dmodel = 512"]
+  },
+  {
+    "question": "What BLEU score did the big Transformer model achieve on WMT 2014 English-to-French newstest2014?",
+    "expected_doc": "attention_is_all_you_need.pdf",
+    "expected_keywords": ["41.0", "newstest2014", "BLEU"]
+  },
+  {
+    "question": "Which optimizer and label smoothing setup were used to train the Transformer?",
+    "expected_doc": "attention_is_all_you_need.pdf",
+    "expected_keywords": ["Adam", "label smoothing"]
+  },
+  {
+    "question": "How does LoRA reparametrize a pre-trained weight matrix during the forward pass?",
+    "expected_doc": "lora.pdf",
+    "expected_keywords": ["W0x + BAx", "BA", "Gaussian"]
+  },
+  {
+    "question": "Why does LoRA avoid introducing extra inference latency compared to adapter layers?",
+    "expected_doc": "lora.pdf",
+    "expected_keywords": ["inference latency", "adapter", "merge"]
+  },
+  {
+    "question": "What training speedup and VRAM memory benefit did LoRA show on GPT-3 175B?",
+    "expected_doc": "lora.pdf",
+    "expected_keywords": ["25%", "175B", "VRAM"]
+  },
+  {
+    "question": "How are matrices A and B initialized at the start of LoRA training?",
+    "expected_doc": "lora.pdf",
+    "expected_keywords": ["Gaussian", "zero"]
+  },
+  {
+    "question": "What is the difference between RAG-Sequence and RAG-Token?",
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_keywords": ["RAG-Sequence", "RAG-Token"]
+  },
+  {
+    "question": "Which retriever architecture and fast similarity search index does RAG use?",
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_keywords": ["DPR", "MIPS", "FAISS"]
+  },
+  {
+    "question": "What parametric generator model and non-parametric document index are used in RAG?",
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_keywords": ["BART", "Wikipedia"]
+  },
+  {
+    "question": "Why does RAG perform differently on MSMARCO compared to open-domain factoid QA?",
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_keywords": ["MSMARCO", "gold passages"]
+  },
+  {
+    "question": "How does Rotary Position Embedding (RoPE) encode relative token positions?",
+    "expected_doc": "roformer_rope.pdf",
+    "expected_keywords": ["RoPE", "relative", "rotation"]
+  },
+  {
+    "question": "What happens to inter-token dependency in RoPE as relative distance increases?",
+    "expected_doc": "roformer_rope.pdf",
+    "expected_keywords": ["decay", "relative distance"]
+  },
+  {
+    "question": "How can the RoPE inner product be expressed using complex number multiplication?",
+    "expected_doc": "roformer_rope.pdf",
+    "expected_keywords": ["complex", "RoPE"]
+  },
+  {
+    "question": "Can RoPE be integrated with linear attention mechanisms?",
+    "expected_doc": "roformer_rope.pdf",
+    "expected_keywords": ["linear attention", "RoPE"]
+  },
+  {
+    "question": "Why does FlashAttention focus on GPU HBM and SRAM memory hierarchy?",
+    "expected_doc": "flash_attention.pdf",
+    "expected_keywords": ["HBM", "SRAM", "IO-aware"]
+  },
+  {
+    "question": "What two techniques allow FlashAttention to compute exact attention without materializing the N x N matrix in HBM?",
+    "expected_doc": "flash_attention.pdf",
+    "expected_keywords": ["tiling", "recomputation"]
+  },
+  {
+    "question": "How does FlashAttention handle softmax normalization across blocks?",
+    "expected_doc": "flash_attention.pdf",
+    "expected_keywords": ["softmax", "HBM", "SRAM"]
+  },
+  {
+    "question": "How much faster was FlashAttention compared to standard PyTorch attention on GPT-2?",
+    "expected_doc": "flash_attention.pdf",
+    "expected_keywords": ["GPT-2", "HBM", "Runtime"]
+  }
+]

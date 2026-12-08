@@ -93,7 +93,7 @@ class ResearchAgent:
         self,
         retriever: HybridRetriever,
         api_key: str = "",
-        model_name: str = "gemini-2.5-flash",
+        model_name: str = "gemini-3.5-flash",
         top_k: int = 5,
         max_steps: int = 5,
         search_mode: SearchMode = "hybrid",
@@ -236,7 +236,7 @@ class ResearchAgent:
                     )
                 )
 
-            contents.append(types.Content(role="tool", parts=response_parts))
+            contents.append(types.Content(role="user", parts=response_parts))
         else:
             # Step budget exhausted: force a final grounded synthesis without more tool calls.
             synthesis_config = types.GenerateContentConfig(

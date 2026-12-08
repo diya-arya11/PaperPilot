@@ -1,12 +1,12 @@
 # 📚 PaperPilot — Agentic Multi-Document & arXiv Research Assistant
 
-**PaperPilot** is an AI research copilot powered by **Google Gemini (`gemini-2.5-flash` & `gemini-embedding-001`)**, **Hybrid RAG (ChromaDB + BM25)**, and an **agentic tool-calling loop**. It lets you index multiple PDFs or technical notes, ask cross-document questions with page-level citations, and automatically fetch new papers from the live **arXiv API** when your local library lacks context.
+**PaperPilot** is an AI research copilot powered by **Google Gemini (`gemini-3.5-flash` & `gemini-embedding-001`)**, **Hybrid RAG (ChromaDB + BM25)**, and an **agentic tool-calling loop**. It lets you index multiple PDFs or technical notes, ask cross-document questions with page-level citations, and automatically fetch new papers from the live **arXiv API** when your local library lacks context.
 
 ---
 
 ## Key Features & Skills Demonstrated
 
-- **LLMs & Generative AI:** Synthesizes cited answers, explanations, and multi-paper comparisons using `gemini-2.5-flash` via the official `google-genai` SDK.
+- **LLMs & Generative AI:** Synthesizes cited answers, explanations, and multi-paper comparisons using `gemini-3.5-flash` via the official `google-genai` SDK.
 - **Vector Embeddings:** Splits PDFs (`PyMuPDF`) and Markdown/text docs into overlapping chunks with metadata (`doc_name`, `page_number`, `year`) and embeds them with `gemini-embedding-001` (`RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY`).
 - **Vector Databases:** Persistent local storage and metadata filtering (`doc_filter`) in **ChromaDB**.
 - **Semantic + Keyword Hybrid Search:** Combines dense vector similarity with sparse **BM25** lexical matching via **Reciprocal Rank Fusion (RRF)** so both conceptual phrasing and exact acronyms (e.g., `RoPE`, `LoRA`, `d_k`) retrieve reliably.
@@ -22,7 +22,7 @@ User Question
      │
      ▼
 ┌─────────────────────────────────────────┐
-│      ResearchAgent (Gemini 2.5 Flash)   │
+│      ResearchAgent (Gemini 3.5 Flash)   │
 │  1. search_local_docs (Hybrid RAG)      │
 │  2. rewrite_and_search (if hits weak)   │
 │  3. search_arxiv_papers (live arXiv)    │
@@ -55,7 +55,8 @@ paperpilot/
 ├── .env.example
 ├── sample_data/
 │   ├── attention_notes.md   # Starter sample document
-│   └── sample_eval.json     # Starter evaluation questions
+│   ├── sample_eval.json     # Starter evaluation questions
+│   └── benchmark_eval.json  # 20-question benchmark across 5 AI papers
 ├── src/
 │   ├── config.py            # Environment-driven configuration
 │   ├── ingestion.py         # PDF/Markdown loader + overlapping word chunker
@@ -77,7 +78,7 @@ git clone https://github.com/diya-arya11/PaperPilot.git
 cd PaperPilot
 ```
 
-Using Python (`3.11+`) or [`uv`](https://docs.astral.sh/uv/):
+Using Python (`3.11–3.12`) or [`uv`](https://docs.astral.sh/uv/):
 ```bash
 python -m venv .venv
 # Windows PowerShell:
@@ -107,12 +108,24 @@ Click **"Load Starter Sample Doc"** in the sidebar or upload your own PDFs to st
 
 Run the retrieval comparison benchmark (`Vector` vs `BM25` vs `Hybrid RRF`):
 ```bash
-# Using Gemini embeddings (requires GEMINI_API_KEY in .env):
+# 20-question benchmark across 5 PDFs (requires GEMINI_API_KEY in .env):
+python eval.py --eval-file sample_data/benchmark_eval.json --docs-dir data/uploads/benchmark
+
+# Starter sample benchmark:
 python eval.py --eval-file sample_data/sample_eval.json --docs-dir sample_data
 
 # Or offline smoke test:
 python eval.py --offline
 ```
+
+### Benchmark Results (5 arXiv PDFs, 223 Chunks, 20 Questions)
+Evaluated on *Attention Is All You Need*, *LoRA*, *RAG*, *RoFormer (RoPE)*, and *FlashAttention* using `gemini-embedding-001` (`top_k=3`):
+
+| Retrieval Mode | Doc Hit@3 | Keyword Hit@3 |
+| :--- | :---: | :---: |
+| `vector` (ChromaDB) | 100.0% | 100.0% |
+| `bm25` (Lexical) | 100.0% | 100.0% |
+| `hybrid` (RRF Fusion) | 100.0% | 100.0% |
 
 Run the unit test suite:
 ```bash

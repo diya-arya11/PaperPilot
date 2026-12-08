@@ -5,10 +5,11 @@ from __future__ import annotations
 import hashlib
 import math
 import re
-from typing import Protocol
+import time
+from typing import Any, Protocol
 
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 
 class Embedder(Protocol):
@@ -31,7 +32,8 @@ class GeminiEmbedder:
         api_key: str,
         model: str = "gemini-embedding-001",
         dimensions: int = 768,
-        batch_size: int = 50,
+        batch_size: int = 25,
+        max_retries: int = 6,
     ) -> None:
         if not api_key:
             raise ValueError("GEMINI_API_KEY is required for GeminiEmbedder.")
@@ -39,6 +41,26 @@ class GeminiEmbedder:
         self.model = model
         self.dimensions = dimensions
         self.batch_size = batch_size
+        self.max_retries = max_retries
+
+    def _embed_with_retry(self, contents: Any, config: types.EmbedContentConfig) -> Any:
+        """Call embed_content with automatic backoff on free-tier 429 rate limits."""
+        for attempt in range(self.max_retries + 1):
+            try:
+                return self.client.models.embed_content(
+                    model=self.model,
+                    contents=contents,
+                    config=config,
+                )
+            except errors.ClientError as exc:
+                msg = str(exc)
+                if "429" not in msg and "RESOURCE_EXHAUSTED" not in msg:
+                    raise
+                if attempt >= self.max_retries:
+                    raise
+                match = re.search(r"retry in (\d+(?:\.\d+)?)s", msg, flags=re.IGNORECASE)
+                wait_seconds = float(match.group(1)) + 2.0 if match else min(65.0, 20.0 * (attempt + 1))
+                time.sleep(wait_seconds)
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
         """Batch-embed document chunks using RETRIEVAL_DOCUMENT task type."""
@@ -52,18 +74,13 @@ class GeminiEmbedder:
         )
         for start in range(0, len(texts), self.batch_size):
             batch = texts[start : start + self.batch_size]
-            response = self.client.models.embed_content(
-                model=self.model,
-                contents=batch,
-                config=config,
-            )
+            response = self._embed_with_retry(contents=batch, config=config)
             vectors.extend(list(item.values) for item in response.embeddings)
         return vectors
 
     def embed_query(self, text: str) -> list[float]:
         """Embed a search query using RETRIEVAL_QUERY task type."""
-        response = self.client.models.embed_content(
-            model=self.model,
+        response = self._embed_with_retry(
             contents=text,
             config=types.EmbedContentConfig(
                 task_type="RETRIEVAL_QUERY",
